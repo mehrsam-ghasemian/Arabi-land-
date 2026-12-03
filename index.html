@@ -1,0 +1,281 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عربی‌لند | بازی عربی هفتم</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&display=swap');
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at top,#293d70,#10172e 60%,#080d1d);color:#fff;font-family:Vazirmatn,Tahoma,sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer;border:0}
+.app{max-width:1050px;margin:auto;padding:20px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{background:linear-gradient(135deg,#ffe28a,#e9a13d);color:#38234b;width:52px;height:52px;border-radius:17px;display:grid;place-items:center;font-size:27px;font-weight:900}
+h1{margin:0;font-size:25px}
+small{color:#b7c4e5}
+.stats{display:flex;gap:8px}
+.stat{background:#ffffff13;border:1px solid #ffffff20;padding:9px 13px;border-radius:13px;font-weight:800}
+.hero{margin-top:25px;padding:28px;border-radius:25px;background:linear-gradient(120deg,#304878,#462c60);border:1px solid #ffffff30;display:grid;grid-template-columns:1fr .6fr;align-items:center;box-shadow:0 15px 45px #0005}
+.hero h2{font-size:35px;margin:8px 0}
+.hero p{line-height:2;color:#d8e0fa}
+.art{text-align:center;font-size:100px;animation:float 4s infinite ease-in-out}
+@keyframes float{50%{transform:translateY(-12px)}}
+.primary,.soft{padding:12px 20px;border-radius:13px;font-weight:900}
+.primary{background:linear-gradient(135deg,#ffe28a,#efa83e);color:#38234b;box-shadow:0 5px 0 #a96c2c}
+.soft{background:#ffffff15;color:white;border:1px solid #ffffff25}
+h3{margin-top:30px}
+.map{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.level{padding:15px 8px;border-radius:18px;background:linear-gradient(145deg,#26385f,#192442);border:1px solid #ffffff25;color:white;min-height:125px;transition:.2s}
+.level:hover:not(:disabled){transform:translateY(-5px);border-color:#ffd36b}
+.level:disabled{opacity:.4;filter:grayscale(1)}
+.level.done{border-color:#73e0a1}
+.level .emoji{font-size:32px;margin:8px}
+.level b{display:block;font-size:13px}
+.game{display:none;margin-top:25px;padding:22px;background:#1a2645;border:1px solid #ffffff25;border-radius:24px}
+.game.active{display:block;animation:appear .3s}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1}}
+.progress{height:8px;background:#ffffff20;border-radius:20px;margin:15px 0 20px;overflow:hidden}
+.progress span{display:block;height:100%;background:linear-gradient(90deg,#68e0e8,#ffd36b);width:0;transition:.3s}
+.prompt{text-align:center;padding:20px;background:#ffffff0c;border-radius:17px;margin:15px 0}
+.prompt h2{font-size:27px;line-height:1.8}
+.prompt p{color:#b7c4e5}
+.word-bank,.answers{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:20px 0}
+.word{padding:12px 17px;background:#344b7b;color:white;border:1px solid #ffffff30;border-radius:12px;font-size:18px;font-weight:800;box-shadow:0 4px 0 #111a35}
+.word.used{opacity:.25;pointer-events:none}
+.answer-line{min-height:60px;border:2px dashed #8b9bc2;border-radius:14px;padding:10px;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;color:#aab9db}
+.answer-chip{padding:9px 13px;border-radius:10px;background:#ffdb7c;color:#38234b;font-weight:900}
+.option{padding:13px 18px;background:#ffffff12;border:1px solid #ffffff25;border-radius:13px;color:white;min-width:140px}
+.option.correct{background:#1d704e;border-color:#73e0a1}
+.option.wrong{background:#71334e;border-color:#ff8db5}
+.feedback{text-align:center;min-height:30px;margin:12px;color:#ffd36b;font-weight:800}
+.controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:15px}
+.result{text-align:center;padding:20px}
+.result .big{font-size:65px}
+.result p{line-height:2;color:#bdc8e4}
+.footer{text-align:center;color:#9ba8ca;margin:35px 0 10px;font-size:12px}
+@media(max-width:700px){.hero{grid-template-columns:1fr;text-align:center}.art{font-size:65px;grid-row:1}.hero h2{font-size:27px}.map{grid-template-columns:repeat(2,1fr)}.stats{width:100%}.game{padding:13px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+<div class="brand"><div class="logo">ع</div><div><h1>عربی‌لند</h1><small>ماجراجویی زبان عربی هفتم</small></div></div>
+<div class="stats">
+<div class="stat">🪙 <span id="coins">0</span></div>
+<div class="stat">⭐ <span id="stars">0</span></div>
+<div class="stat">🏆 <span id="score">0</span></div>
+</div>
+</header>
+
+<section class="hero">
+<div>
+<small>آماده‌ای قهرمان؟</small>
+<h2>دروازه دنیای عربی را باز کن!</h2>
+<p>جمله بساز، ترجمه کن، اشتباه‌ها را پیدا کن و ستاره بگیر. هر مرحله یک ماجرای تازه است!</p>
+<button class="primary" onclick="startStage(0)">شروع ماجراجویی ←</button>
+</div>
+<div class="art">🏰📜</div>
+</section>
+
+<h3>🗺️ نقشه مراحل</h3>
+<section class="map" id="map"></section>
+
+<section class="game" id="game">
+<h3 id="gameTitle">مرحله</h3>
+<div class="progress"><span id="bar"></span></div>
+<div id="playArea"></div>
+<div class="feedback" id="feedback"></div>
+<div class="controls" id="controls"></div>
+</section>
+
+<div class="footer">ساخته شده توسط مهرسام قاسمیان</div>
+</div>
+
+<script>
+const stages=[
+{name:"جمله‌سازی",icon:"🧩",kind:"order",qs:[
+{q:"الطالبُ ذهبَ إلى المدرسةِ",words:["إلى","المدرسةِ","الطالبُ","ذهبَ"],hint:"دانش‌آموز به مدرسه رفت."},
+{q:"أنا أقرأُ کتاباً",words:["کتاباً","أنا","أقرأُ"],hint:"من کتابی می‌خوانم."},
+{q:"هذهِ زهرةٌ جمیلةٌ",words:["جمیلةٌ","هذهِ","زهرةٌ"],hint:"این یک گل زیباست."},
+{q:"نحنُ نحبُّ اللغةَ العربیةَ",words:["اللغةَ","نحبُّ","العربیةَ","نحنُ"],hint:"ما زبان عربی را دوست داریم."},
+{q:"ذهبَ علیٌّ إلى السوقِ",words:["السوقِ","ذهبَ","إلى","علیٌّ"],hint:"علی به بازار رفت."}]},
+{name:"ترجمه عربی",icon:"🌍",kind:"choice",qs:[
+{q:"مَدرَسَةٌ",a:["مدرسه","بیمارستان","کتابخانه"],ok:0},
+{q:"صَدیقٌ",a:["دشمن","دوست","معلم"],ok:1},
+{q:"قَریبٌ",a:["دور","نزدیک","بزرگ"],ok:1},
+{q:"ماذا تَفعَلُ؟",a:["چه کسی هستی؟","چه کار می‌کنی؟","کجا می‌روی؟"],ok:1},
+{q:"السَّماءُ صافیةٌ",a:["آسمان صاف است","دریا آرام است","هوا سرد است"],ok:0}]},
+{name:"ترجمه فارسی",icon:"✍️",kind:"choice",qs:[
+{q:"کتاب",a:["قَلَمٌ","کِتابٌ","بابٌ"],ok:1},
+{q:"این (مفرد مؤنث)",a:["هذا","هذهِ","هؤلاء"],ok:1},
+{q:"دانش‌آموز پسر",a:["طالبةٌ","طالبٌ","معلّمةٌ"],ok:1},
+{q:"خانه",a:["بَیتٌ","مَدرَسةٌ","سوقٌ"],ok:0},
+{q:"صبح بخیر",a:["مَساءُ الخَیر","صَباحُ الخَیر","إلى اللّقاء"],ok:1}]},
+{name:"شکار اشتباه",icon:"🔎",kind:"choice",qs:[
+{q:"کدام جمله درست است؟",a:["هذا بنتٌ","هذهِ بنتٌ","هذهِ ولدٌ"],ok:1,why:"بنت مؤنث است؛ پس هذه می‌آید."},
+{q:"کدام جمله درست است؟",a:["هذا کتابٌ","هذه کتابٌ","هذان کتابٌ"],ok:0},
+{q:"کدام جمله درست است؟",a:["هذان طالبانِ","هاتان طالبانِ","هذا طالبانِ"],ok:0},
+{q:"کدام جمله درست است؟",a:["أنا طالبٌ","أنا طالبانِ","أنا طلابٌ"],ok:0},
+{q:"کدام جمله درست است؟",a:["نحنُ تلمیذٌ","نحنُ تلامیذُ","نحنُ تلمیذانِ"],ok:1}]},
+{name:"اسم اشاره",icon:"👉",kind:"choice",qs:[
+{q:"…… ولدٌ (این پسر)",a:["هذا","هذه","هؤلاء"],ok:0},
+{q:"…… بنتٌ (این دختر)",a:["هذا","هذه","هذان"],ok:1},
+{q:"…… طالبانِ (این دو پسر)",a:["هاتان","هذان","هذه"],ok:1},
+{q:"…… بنتانِ (این دو دختر)",a:["هذان","هاتان","هؤلاء"],ok:1},
+{q:"…… طلابٌ (این دانش‌آموزان)",a:["هذا","هذه","هؤلاء"],ok:2}]},
+{name:"مفرد و مثنی",icon:"👥",kind:"choice",qs:[
+{q:"مثنی طالبٌ کدام است؟",a:["طالبانِ","طلابٌ","طالبةٌ"],ok:0},
+{q:"جمع کتابٌ کدام است؟",a:["کتابانِ","کُتُبٌ","کاتبةٌ"],ok:1},
+{q:"معلّمتانِ یعنی چه؟",a:["یک معلم زن","دو معلم زن","معلمان مرد"],ok:1},
+{q:"مفرد طلابٌ کدام است؟",a:["طالبٌ","طالبانِ","طالبتانِ"],ok:0},
+{q:"أقلامٌ جمع کدام است؟",a:["قلمٌ","قلمانِ","کاتبٌ"],ok:0}]},
+{name:"جای خالی",icon:"🧠",kind:"choice",qs:[
+{q:"أنا …… إلى المدرسةِ.",a:["أذهبُ","تذهبُ","یذهبُ"],ok:0},
+{q:"هو …… کتاباً.",a:["أقرأُ","یقرأُ","نقرأُ"],ok:1},
+{q:"نحنُ …… اللغةَ العربیةَ.",a:["أحبُّ","یحبُّ","نحبُّ"],ok:2},
+{q:"هی …… في البیتِ.",a:["یجلسُ","تجلسُ","أجلسُ"],ok:1},
+{q:"أنتَ …… طالبٌ.",a:["هو","أنا","ـ"],ok:2}]},
+{name:"واژگان",icon:"🔗",kind:"choice",qs:[
+{q:"بابٌ",a:["در","آب","خورشید"],ok:0},
+{q:"ماءٌ",a:["درخت","آب","ماه"],ok:1},
+{q:"شَمسٌ",a:["ماه","ستاره","خورشید"],ok:2},
+{q:"قَلَمٌ",a:["قلم","کتاب","دفتر"],ok:0},
+{q:"مُعَلِّمٌ",a:["دانش‌آموز","معلم","پزشک"],ok:1}]},
+{name:"چالش واژگان",icon:"⚡",kind:"choice",qs:[
+{q:"جَمیلٌ",a:["زیبا","کوتاه","سخت"],ok:0},
+{q:"کَبیرٌ",a:["کوچک","بزرگ","سریع"],ok:1},
+{q:"جَدیدٌ",a:["قدیمی","جدید","دور"],ok:1},
+{q:"سَریعٌ",a:["آرام","سنگین","سریع"],ok:2},
+{q:"قَلیلٌ",a:["زیاد","کم","بلند"],ok:1}]},
+{name:"آزمون نهایی",icon:"👑",kind:"choice",qs:[
+{q:"معنی إلى أینَ تَذهَبُ؟",a:["چه کسی می‌آید؟","به کجا می‌روی؟","چه می‌خوانی؟"],ok:1},
+{q:"جمله درست را انتخاب کن.",a:["هذهِ ولدٌ","هذا ولدٌ","هذان ولدٌ"],ok:1},
+{q:"نحنُ یعنی چه؟",a:["من","تو","ما"],ok:2},
+{q:"البنتُ في البیتِ",a:["دختر در خانه است","پسر در مدرسه است","دختر به بازار رفت"],ok:0},
+{q:"دو کتاب کدام است؟",a:["کتابٌ","کتابانِ","کُتُبٌ"],ok:1},
+{q:"صَدیقتانِ یعنی چه؟",a:["دو دوست دختر","دو دوست پسر","دو معلم"],ok:0}]}
+];
+
+let completed=JSON.parse(localStorage.getItem("arabicDone")||"[]");
+let coins=Number(localStorage.getItem("arabicCoins")||0);
+let stars=Number(localStorage.getItem("arabicStars")||0);
+let score=Number(localStorage.getItem("arabicScore")||0);
+let current=0,index=0,right=0,selected=[],locked=false;
+
+function save(){
+localStorage.setItem("arabicDone",JSON.stringify(completed));
+localStorage.setItem("arabicCoins",coins);
+localStorage.setItem("arabicStars",stars);
+localStorage.setItem("arabicScore",score);
+updateStats();
+}
+function updateStats(){
+document.getElementById("coins").textContent=coins;
+document.getElementById("stars").textContent=stars;
+document.getElementById("score").textContent=score;
+}
+function drawMap(){
+let map=document.getElementById("map");
+map.innerHTML="";
+stages.forEach((s,i)=>{
+let open=i===0||completed.includes(i-1);
+let b=document.createElement("button");
+b.className="level"+(completed.includes(i)?" done":"");
+b.disabled=!open;
+b.innerHTML=`<small>مرحله ${i+1}</small><div class="emoji">${s.icon}</div><b>${s.name}</b><small>${completed.includes(i)?"تکمیل شد":"برای ورود بزن"}</small>`;
+b.onclick=()=>startStage(i);
+map.appendChild(b);
+});
+}
+function startStage(i){
+current=i;index=0;right=0;selected=[];
+document.getElementById("game").classList.add("active");
+document.getElementById("gameTitle").textContent=stages[i].icon+" مرحله "+(i+1)+": "+stages[i].name;
+document.getElementById("game").scrollIntoView({behavior:"smooth"});
+showQuestion();
+}
+function showQuestion(){
+let s=stages[current],q=s.qs[index];
+locked=false;selected=[];
+document.getElementById("feedback").textContent="";
+document.getElementById("bar").style.width=(index/s.qs.length*100)+"%";
+let area=document.getElementById("playArea");
+if(s.kind==="order"){
+let words=[...q.words].sort(()=>Math.random()-.5);
+area.innerHTML=`<div class="prompt"><small>جمله را مرتب کن</small><h2>${q.hint}</h2><p>کلمه‌ها را به ترتیب درست انتخاب کن.</p></div><div class="answer-line" id="line">پاسخت را اینجا بساز</div><div class="word-bank">${words.map(w=>`<button class="word" onclick="pick(this,'${w}')">${w}</button>`).join("")}</div>`;
+document.getElementById("controls").innerHTML='<button class="soft" onclick="clearWords()">پاک کردن</button><button class="primary" onclick="checkOrder()">بررسی پاسخ</button>';
+}else{
+area.innerHTML=`<div class="prompt"><small>${s.name}</small><h2>${q.q}</h2></div><div class="answers">${q.a.map((a,i)=>`<button class="option" onclick="choose(${i},this)">${a}</button>`).join("")}</div>`;
+document.getElementById("controls").innerHTML='<button class="soft" onclick="back()">بازگشت به نقشه</button>';
+}
+}
+function pick(btn,w){
+if(locked||btn.classList.contains("used"))return;
+btn.classList.add("used");selected.push(w);
+document.getElementById("line").innerHTML=selected.map((x,i)=>`<button class="answer-chip" onclick="removeWord(${i})">${x} ×</button>`).join("");
+}
+function removeWord(i){
+selected.splice(i,1);
+let words=[...document.querySelectorAll(".word")];
+words.forEach(b=>b.classList.remove("used"));
+let used={};selected.forEach(w=>used[w]=(used[w]||0)+1);
+Object.keys(used).forEach(w=>{let matches=words.filter(b=>b.textContent===w);matches.slice(0,used[w]).forEach(b=>b.classList.add("used"))});
+document.getElementById("line").innerHTML=selected.length?selected.map((x,i)=>`<button class="answer-chip" onclick="removeWord(${i})">${x} ×</button>`).join(""):"پاسخت را اینجا بساز";
+}
+function clearWords(){
+selected=[];
+document.querySelectorAll(".word").forEach(b=>b.classList.remove("used"));
+document.getElementById("line").textContent="پاسخت را اینجا بساز";
+}
+function checkOrder(){
+let q=stages[current].qs[index];
+if(selected.join(" ")===q.q){right++;correctMessage("آفرین! جمله درست است ✨")}
+else document.getElementById("feedback").textContent="ترتیب کلمات درست نیست؛ دوباره تلاش کن.";
+}
+function choose(i,btn){
+if(locked)return;
+locked=true;
+let q=stages[current].qs[index];
+let opts=[...document.querySelectorAll(".option")];
+opts[q.ok].classList.add("correct");
+if(i===q.ok){right++;correctMessage("آفرین! پاسخ درست است ⭐")}
+else{
+btn.classList.add("wrong");
+document.getElementById("feedback").textContent="پاسخ صحیح: "+q.a[q.ok]+(q.why?" — "+q.why:"");
+setTimeout(nextQuestion,1700);
+}
+}
+function correctMessage(t){
+locked=true;
+document.getElementById("feedback").textContent=t;
+document.getElementById("controls").innerHTML='<button class="primary" onclick="nextQuestion()">سؤال بعدی ←</button>';
+}
+function nextQuestion(){
+index++;
+if(index>=stages[current].qs.length){finish();return}
+showQuestion();
+}
+function finish(){
+let s=stages[current];
+let earned=Math.max(1,Math.round(right/s.qs.length*3));
+if(!completed.includes(current)){
+completed.push(current);coins+=right*5;stars+=earned;score+=right*100;save();
+}
+drawMap();
+document.getElementById("bar").style.width="100%";
+document.getElementById("playArea").innerHTML=`<div class="result"><div class="big">🏆</div><h2>مرحله تمام شد!</h2><p>از ${s.qs.length} سؤال، ${right} پاسخ درست دادی.<br>جایزه: ${earned} ستاره و ${right*5} سکه</p><button class="primary" onclick="back()">ادامه ماجراجویی</button></div>`;
+document.getElementById("feedback").textContent="";
+document.getElementById("controls").innerHTML="";
+}
+function back(){
+document.getElementById("game").classList.remove("active");
+document.getElementById("map").scrollIntoView({behavior:"smooth"});
+}
+updateStats();drawMap();
+</script>
+</body>
+</html>
+# Arabi-land-
